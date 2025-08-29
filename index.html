@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>lyxahth • 个人主页</title>
+  <meta name="description" content="lyxahth 的个人主页：一言、时钟、天气、时光进度、音乐播放器。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-text">加载中…</div>
+  </div>
+
+  <main class="page">
+    <!-- Left brand -->
+    <section class="brand">
+      <div class="logo">
+        <div class="clock-face">
+          <div class="hand hour"></div>
+          <div class="hand minute"></div>
+          <div class="hand second"></div>
+        </div>
+        <h1 class="site-title">lyxahth<span class="dot">.top</span></h1>
+      </div>
+
+      <blockquote class="quote">
+        <span class="quo">“</span>
+        <div>
+          <h3>Hello, World!</h3>
+          <p>一个建立于 21 世纪的小站，记录热爱与折腾。</p>
+        </div>
+        <span class="quo">”</span>
+      </blockquote>
+
+      <div class="socials">
+        <a aria-label="GitHub" href="https://github.com/lyxahfyth" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <footer class="copyright">
+        Copyright © <span id="year"></span> • Made by lyxahth
+      </footer>
+    </section>
+
+    <!-- Right widgets -->
+    <section class="widgets">
+      <div class="card card-hitokoto glass">
+        <div class="card-title">一言 Hitokoto</div>
+        <div class="hitokoto" id="hitokoto">正在加载一言…</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-clock glass">
+          <div class="card-title" id="date">—</div>
+          <div class="digital-time" id="time">--:--:--</div>
+        </div>
+
+        <div class="card card-weather glass">
+          <div class="card-title">实时天气</div>
+          <div id="weather">正在定位并获取天气…</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card glass">
+          <div class="card-title">今天进度</div>
+          <div class="progress">
+            <div class="bar"><span id="day-progress"></span></div>
+            <div class="progress-text"><span id="day-percent">0%</span></div>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="card-title">今年进度</div>
+          <div class="progress">
+            <div class="bar"><span id="year-progress"></span></div>
+            <div class="progress-text"><span id="year-percent">0%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-player glass">
+        <div class="card-title">音乐播放器</div>
+        <div id="player">
+          <div class="track-info">
+            <div class="track-title" id="track-title">--</div>
+            <div class="track-artist" id="track-artist">--</div>
+          </div>
+          <audio id="audio"></audio>
+          <div class="controls">
+            <button id="prev" title="上一首">⏮</button>
+            <button id="play" title="播放/暂停">▶</button>
+            <button id="next" title="下一首">⏭</button>
+          </div>
+          <div class="progress-outer">
+            <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+            <div class="time">
+              <span id="current">00:00</span>
+              <span id="duration">00:00</span>
+            </div>
+          </div>
+          <div class="volume">
+            <span>🔊</span>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

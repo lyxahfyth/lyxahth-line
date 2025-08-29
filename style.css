@@ -1,0 +1,92 @@
+/* Reset & base */
+*{box-sizing:border-box}
+:root{
+  --glass-bg: rgba(255,255,255,.12);
+  --glass-br: 20px;
+  --blur: 10px;
+  --text:#f5f7fb;
+  --muted:#d3d7e3;
+  --accent:#7cc0ff;
+}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background: radial-gradient(1200px 800px at 70% 20%, #2b5cff33 0%, transparent 60%),
+              radial-gradient(1000px 800px at 0% 100%, #ff7b3d22 0%, transparent 60%),
+              linear-gradient(120deg, #0b1020 0%, #111a2e 60%, #0b1020 100%);
+  background-attachment: fixed;
+  overflow-x:hidden;
+}
+
+/* Loader */
+#loader{
+  position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:rgba(9,12,24,.85); backdrop-filter: blur(12px); z-index:9999;
+}
+.spinner{
+  width:56px;height:56px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.2); border-top-color:#fff; animation:spin 1s linear infinite;
+}
+.loader-text{margin-top:12px; color:var(--muted); letter-spacing:.2em}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Layout */
+.page{ max-width:1200px; margin:0 auto; padding:40px 24px; display:grid; grid-template-columns: 1.1fr 1.4fr; gap:28px; }
+.brand{ display:flex; flex-direction:column; gap:22px; }
+.logo{ display:flex; align-items:center; gap:16px; }
+.site-title{ font-size:42px; font-weight:800; margin:0; letter-spacing:.5px }
+.site-title .dot{ opacity:.85; font-weight:700; font-size:.8em }
+.quote{ display:flex; gap:14px; align-items:flex-start; padding:16px 18px; background:var(--glass-bg); border-radius:var(--glass-br); backdrop-filter:blur(var(--blur)); }
+.quote .quo{ font-size:36px; opacity:.5 }
+.socials a{ color:var(--text); text-decoration:none; margin-right:12px; font-size:20px; }
+.copyright{ opacity:.6 }
+
+.widgets{ display:flex; flex-direction:column; gap:18px; }
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.card{ padding:18px; border-radius:var(--glass-br); background:var(--glass-bg); backdrop-filter: blur(var(--blur)); border: 1px solid rgba(255,255,255,.08); }
+.card-title{ font-weight:800; margin-bottom:10px; letter-spacing:.06em; opacity:.9 }
+.digital-time{ font-size:36px; font-weight:800; letter-spacing:.08em; }
+
+/* Progress */
+.progress{ display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center }
+.bar{ height:10px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden }
+.bar span{ display:block; height:100%; width:0%; background: linear-gradient(90deg, #52ffa8, #7cc0ff); transition: width .3s ease }
+.progress-text{ font-weight:700; opacity:.85 }
+
+/* Weather */
+#weather{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+#weather .city{ grid-column:1/-1; font-weight:700 }
+#weather .temp{ font-size:28px; font-weight:800 }
+#weather .detail{ opacity:.85 }
+
+/* Player */
+#player{ display:flex; flex-direction:column; gap:10px }
+.controls button{
+  background:rgba(255,255,255,.1); border:0; color:var(--text); padding:8px 12px; border-radius:12px; cursor:pointer; font-size:18px;
+}
+.controls button:hover{ background:rgba(255,255,255,.16) }
+.progress-outer{ display:flex; flex-direction:column; gap:6px }
+#seek, #volume{ width:100% }
+.track-title{ font-weight:800 }
+.track-artist{ opacity:.8 }
+
+/* Clock face left of title */
+.clock-face{ position:relative; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.12); border:2px solid rgba(255,255,255,.3); box-shadow: inset 0 0 30px rgba(0,0,0,.4); }
+.hand{ position:absolute; left:50%; top:50%; transform-origin: bottom; background:#fff; border-radius:2px }
+.hand.hour{ width:4px; height:18px; transform:translate(-50%,-100%) rotate(0deg) }
+.hand.minute{ width:3px; height:24px; transform:translate(-50%,-100%) rotate(0deg) }
+.hand.second{ width:2px; height:28px; background:#ff6d6d; transform:translate(-50%,-100%) rotate(0deg) }
+.clock-face::after{ content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:6px; height:6px; background:#fff; border-radius:50% }
+
+/* Responsive */
+@media (max-width: 980px){
+  .page{ grid-template-columns:1fr; }
+  .grid-2{ grid-template-columns:1fr; }
+  .site-title{ font-size:36px }
+}
+@media (max-width: 520px){
+  .site-title{ font-size:32px }
+  .digital-time{ font-size:28px }
+}
